@@ -6330,6 +6330,16 @@ n=2 缺陷 θ = ang ⇒ **φ = ang/2** ✓：
 它说"**QM 是有限带宽采样的软件极限**" ✓ —— 正是我们**内部观察者**线 ✓，
 而**我们把它量化了** ✓：**70 次/设置对** ✓、**不可区分（0.00208 < 0.00224）** ✓、**代价 0.201786 比特** ✓。
 
+
+**补记（同上轮，取到那两条"无条件证伪"之后 ✓）**：
+Zenodo 描述原文 ✓——① **strictly zero non-baryonic dark matter particle signals** ✓；② **Σ_crit(z) ∝ H(z)** ✓。
+**关键** ✓：`Cosmos/nea_cosmo_ultimate_audit.py` L117 写的是 "verified, and **ready for** the dual-core falsification tests" ✗
+⇒ **这两条还没跑** ✗（"准备去跑"✓，不是"已通过"✗）。
+**① 在实践上不可证伪** ✗（单边 ✓、无时间界 ✓、永不确认 ✓）；**② 才是真正有风险的** ✓，但**三个仓库里都找不到 Σ_crit 的实现** ✗ ⇒ **无法评估** ✗。
+**附带** ✗：同文件 L69/L72 是 `Raw Prediction ... 5.63σ Crisis` → `Corrected Prediction ... RESOLVED!` ✓ ⇒ **显式修正 ⇒ 拟合** ✗。
+**结构性观察** ✓：论文在 Zenodo ✓、代码在 GitHub ✓（`Universe/Being/Space/Nadir` **只有 .py** ✗）、**Lean 只覆盖小引理** ✓
+⇒ **可验证表面与被宣称内容分离** ✗✓（与 §64 同型 ✓）。
+
 ### 132.5 我这轮评估的局限 ✗
 
 **没读那 17 篇论文** ✗（只读白皮书前 4 页 ✓）⇒ "整数无来源"**可能是错的** ✗；**没跑他们的代码** ✗。

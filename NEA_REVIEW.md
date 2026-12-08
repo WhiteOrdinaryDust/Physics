@@ -87,3 +87,54 @@ alpha_inv_nea = 25.0 * np.sqrt(3) * np.pi + 1
 - 我**没有**读那 17 篇论文 ✗（只读了白皮书前 4 页 ✓）⇒ **"整数没有来源"可能是错的** ✗（也许在某篇 Vol. 里 ✓）；
 - 我**没有**跑他们的代码 ✗（只读了源码 ✓）；
 - 所以本文的定性是"**代码层面未见推导**" ✓，**不是**"他们的体系错了" ✗ —— 这两句差别很大 ✓。
+
+---
+
+## 6. 那两条"无条件证伪测试"到底是什么（取到了 ✓）
+
+**原话**（Zenodo 记录描述 ✓）：
+> "The dual-core unconditional falsification protocol:
+> ① **strictly zero non-baryonic dark matter particle signals**;
+> ② **dynamic critical scale evolution Σ_crit(z) ∝ H(z)**."
+
+### 6.1 致命的一条：**它们还没跑** ✗
+
+`Cosmos/nea_cosmo_ultimate_audit.py` 最后一行（L117 ✓）：
+> "verified, and **ready for** the dual-core falsification tests."
+
+⇒ **"ready for"** ✓ = **准备去跑** ✗ ⇒ **不是"已通过"** ✗。
+白皮书摘要里写的是"stands on two unconditional falsification tests" ✓ —— 与代码里的"ready for" ✓ 口径不同 ✗。
+
+### 6.2 测试 ①（无暗物质粒子信号）**在实践上不可证伪** ✗
+
+- **单边** ✓：它只排除"有一天测到" ✓，**不预测任何可测的东西** ✗；
+- **无时间界** ✓：无论多少年没测到 ✓，它都"仍然成立" ✓ ⇒ **永远不能被确认** ✗；
+- ⇒ 这是**一个承诺** ✓，**不是一次检验** ✗。（原则上可被推翻 ✓，实操上不可被检验 ✓ —— 与"宇宙没有以太"同型 ✗。）
+
+### 6.3 测试 ②（Σ_crit(z) ∝ H(z)）**是真正有风险的那一条** ✓ —— 但我没找到实现 ✗
+
+这条**可被数据推翻** ✓，因此**是整个体系里唯一值得审计的预言** ✓。
+**但在 `Cosmos` / `Probe` / `Consilience` 三个仓库的文件名与内容里都没找到 `Σ_crit` / `sigma_crit` 的实现** ✗
+（`nea_cosmo_evolution_audit.py` 只算 H(z) 与 t(z) ✓；`nea_cosmo_ultimate_audit.py` 只做 H(z) 对 ΛCDM 的**一致性校验** ✓）。
+⇒ **无法评估** ✓ —— 这是**我这次评估的缺口** ✗。
+
+### 6.4 附带发现：所谓"5.63σ → 解决"是一次**显式修正** ✗
+
+`nea_cosmo_ultimate_audit.py` L69/L72 ✓：
+> `Raw Prediction: ... (Pull: +5.63σ) <-- 5.63σ Crisis`
+> `Corrected Prediction: ... (Pull: ...) <-- RESOLVED!`
+
+⇒ 先出现 5.63σ 偏差 ✓，随后引入"corrected"值把它压掉 ✓ ⇒ **这是拟合** ✗，
+与摘要里"把 >20σ 张力降到 <0.01%" ✓ 是同一类操作 ✓。
+
+### 6.5 结构性观察（也许是最重要的一条）✓
+
+| 仓库 | 内容 |
+|---|---|
+| `Universe` / `Being` / `Space` / `Nadir` | **只有 .py** ✓（**没有 .tex / .md / .pdf** ✗）|
+| `Zenith` | 唯一一份 PDF ✓（`four_forces_carrier_audit.pdf` ✓）|
+| `Hex` | 2 个 Lean ✓（小的组合引理 ✓）+ 5 个 py ✓ |
+
+⇒ **论文在 Zenodo、代码在 GitHub、Lean 只覆盖小引理** ✓ ⇒
+**"可验证的表面"与"被宣称的内容"是分离的** ✗✓ —— 这与我们 §64 的结论同型 ✓：
+**形式化/数值验证证明的是内部一致性，不是物理对应** ✓。
